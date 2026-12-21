@@ -7,4 +7,4 @@
 # them separately would conflict with the plugin's own pins.
 # 0.13.109 is the latest release installable on Python 3.11 (used in CI).
 
-pytest-homeassistant-custom-component==0.13.109
+pytest-homeassistant-custom-component==0.13.375
