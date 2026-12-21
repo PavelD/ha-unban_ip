@@ -1,6 +1,10 @@
 # requirements_tests.txt
 # Add testing dependencies here
+#
+# Pinned so Dependabot (pip) has a version to update.
+# pytest-homeassistant-custom-component hard-pins pytest, pytest-cov and
+# homeassistant itself, so those are intentionally NOT listed here: pinning
+# them separately would conflict with the plugin's own pins.
+# 0.13.109 is the latest release installable on Python 3.11 (used in CI).
 
-pytest
-pytest-cov
-pytest-homeassistant-custom-component
+pytest-homeassistant-custom-component==0.13.109
