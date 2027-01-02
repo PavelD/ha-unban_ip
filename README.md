@@ -247,9 +247,15 @@ logger:
 
 ### Running Tests
 
+The tests need Python 3.14, which the tested Home Assistant version requires.
+
 ```bash
 # Install dependencies
 pip install -r requirements_tests.txt
+
+# Align them with the versions Home Assistant itself uses
+CONSTRAINTS=$(python -c "from importlib.resources import files; print(files('homeassistant') / 'package_constraints.txt')")
+pip install -r requirements_tests.txt -c "$CONSTRAINTS" --upgrade --upgrade-strategy eager
 
 # Run tests
 pytest tests/
