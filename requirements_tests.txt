@@ -5,6 +5,7 @@
 # pytest-homeassistant-custom-component hard-pins pytest, pytest-cov and
 # homeassistant itself, so those are intentionally NOT listed here: pinning
 # them separately would conflict with the plugin's own pins.
-# 0.13.109 is the latest release installable on Python 3.11 (used in CI).
+# Each release pins one Home Assistant version (0.13.375 = 2026.10.4) and needs
+# the Python version of that release, so CI may have to move along with it.
 
 pytest-homeassistant-custom-component==0.13.375

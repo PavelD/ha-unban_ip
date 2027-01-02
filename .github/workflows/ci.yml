@@ -7,11 +7,13 @@ on:
     paths:
       - 'custom_components/**'
       - 'tests/**'
+      - 'requirements*.txt'
       - '.github/workflows/**'
   pull_request:
     paths:
       - 'custom_components/**'
       - 'tests/**'
+      - 'requirements*.txt'
       - '.github/workflows/**'
   workflow_dispatch:
 
@@ -35,7 +37,7 @@ jobs:
 
     strategy:
       matrix:
-        python-version: [3.11]  # HA recomendation of Python 3.11
+        python-version: ["3.14"]  # Required by current Home Assistant
 
     steps:
     - name: Checkout code
@@ -51,6 +53,9 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         pip install -r requirements_tests.txt
+        # Home Assistant's own pins; without them pip picks incompatible newer versions
+        CONSTRAINTS=$(python -c "from importlib.resources import files; print(files('homeassistant') / 'package_constraints.txt')")
+        pip install -r requirements_tests.txt -c "$CONSTRAINTS" --upgrade --upgrade-strategy eager
 
     - name: Run tests with coverage
       run: |
